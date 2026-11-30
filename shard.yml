@@ -4,6 +4,8 @@ crystal: ">= 1.19.1"
 license: MIT
 dependencies:
   garnet-effekseer:
-    path: ../effekseer
+    github: garnet-engine/effekseer
+    branch: main
   garnet-scene:
-    path: ../scene
+    github: garnet-engine/scene
+    branch: main
