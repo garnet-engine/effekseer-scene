@@ -4,7 +4,7 @@ require "../src/garnet-effekseer-scene"
 it "drains a borrowed effect through completion and retains its copied drawing after close" do
   world = Garnet::World.new
   actor = world.create
-  effect = Garnet::Effekseer::Asset.new(File.read("#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc").to_slice).instantiate
+  effect = Garnet::Effekseer::Asset.new(File.read(["#{__DIR__}/../lib/garnet-effekseer/spec/fixtures/square_r.efkefc", "#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc"].find { |path| File.exists?(path) } || "#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc").to_slice).instantiate
   begin
     binding = Garnet::Effekseer::Scene::Binding.new(actor, effect)
     binding.install(world.schedule)
@@ -28,7 +28,7 @@ end
 it "clears an immediate stop and leaves teardown to the instance owner" do
   world = Garnet::World.new
   actor = world.create
-  instance = Garnet::Effekseer::Asset.new(File.read("#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc").to_slice).instantiate
+  instance = Garnet::Effekseer::Asset.new(File.read(["#{__DIR__}/../lib/garnet-effekseer/spec/fixtures/square_r.efkefc", "#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc"].find { |path| File.exists?(path) } || "#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc").to_slice).instantiate
   begin
     binding = Garnet::Effekseer::Scene::Binding.new(actor, instance)
     binding.install(world.schedule)
@@ -49,7 +49,7 @@ end
 
 it "publishes the terminal picture when the instance owner stops between ticks" do
   actor = Garnet::Entity.new
-  instance = Garnet::Effekseer::Asset.new(File.read("#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc").to_slice).instantiate
+  instance = Garnet::Effekseer::Asset.new(File.read(["#{__DIR__}/../lib/garnet-effekseer/spec/fixtures/square_r.efkefc", "#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc"].find { |path| File.exists?(path) } || "#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc").to_slice).instantiate
   begin
     binding = Garnet::Effekseer::Scene::Binding.new(actor, instance)
     binding.advance(0.25_f32)

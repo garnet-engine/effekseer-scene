@@ -3,7 +3,7 @@ require "../src/garnet-effekseer-scene"
 
 describe Garnet::Effekseer::Scene::Plugin do
   it "plays every Effect, emits EffectFinished once and closes owned instances" do
-    asset = Garnet::Effekseer::Asset.new(File.read("#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc").to_slice)
+    asset = Garnet::Effekseer::Asset.new(File.read(["#{__DIR__}/../lib/garnet-effekseer/spec/fixtures/square_r.efkefc", "#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc"].find { |path| File.exists?(path) } || "#{__DIR__}/../../effekseer/spec/fixtures/square_r.efkefc").to_slice)
     world = Garnet::World.new
     world.add_plugin(Garnet::Effekseer::Scene::Plugin.new)
     owned = asset.instantiate
