@@ -1,0 +1,9 @@
+name: garnet-effekseer-scene
+version: 0.1.0
+crystal: ">= 1.19.1"
+license: MIT
+dependencies:
+  garnet-effekseer:
+    path: ../effekseer
+  garnet-scene:
+    path: ../scene
