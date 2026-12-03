@@ -24,6 +24,27 @@ end
   finish. `instance.pause`, `resume` and `seek(time)` work as for other
   players; seeking backward replays the effect from its seed.
 
+## Driving effects from scene data
+
+`Effect` has optional control fields: `dynamic_inputs`, `color`, `speed`,
+`visible`, `paused`, `target` and `layer`. A field left `nil` stays under
+the control of code holding the instance. Each frame, before advancing,
+`effekseer.animate` compares each set field with the instance's current
+value and pushes only those that differ, so a field wins over direct
+instance changes. Fields are also pushed when the component is added, so
+spawn-time dynamic equations see `dynamic_inputs`.
+
+```crystal
+effect = Garnet::Effekseer::Scene::Effect.new(asset.instantiate, owned: true,
+  dynamic_inputs: StaticArray[0.8_f32, 0_f32, 0_f32, 0_f32], speed: 1.5_f32)
+spark = world.spawn(effect, transform)
+spark.mut(Garnet::Effekseer::Scene::Effect).value = spark[Garnet::Effekseer::Scene::Effect].with_trigger(0)
+```
+
+Triggers are counters: raising `trigger_counts[i]` (or `with_trigger(i)`)
+sends trigger `i` once per increment on the next frame, and `sent_triggers`
+records what was sent. Lowering a count resets it without sending.
+
 The Picture keeps the captured geometry and textures alive independently of
 the simulation. Create, advance, snapshot and close instances on their owner
 thread. For manual publication call
